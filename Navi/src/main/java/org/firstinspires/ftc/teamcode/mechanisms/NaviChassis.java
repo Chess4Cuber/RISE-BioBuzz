@@ -8,7 +8,7 @@ import org.firstinspires.ftc.baseCode.hardware.chassis.MecanumChassis;
 import org.firstinspires.ftc.baseCode.sensors.odometry.OdometryType;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-public class RadahnChassis extends MecanumChassis {
+public class NaviChassis extends MecanumChassis {
 
     double CPR = 2000;
     double wheelDia = 1.89;
@@ -18,7 +18,7 @@ public class RadahnChassis extends MecanumChassis {
     public PID_Controller TranslationalPID_X;
     public PID_Controller TranslationalPID_Y;
     public PID_Controller HeadingPID;
-    public RadahnChassis(Gamepad gamepad1, Telemetry telemetry, HardwareMap hardwareMap){
+    public NaviChassis(Gamepad gamepad1, Telemetry telemetry, HardwareMap hardwareMap){
         super(new String[]{"fLeft", "fRight", "bRight", "bLeft"}, gamepad1, telemetry, hardwareMap);
 
         setOdometry(new String[]{"fLeft", "fRight", "bRight"}, OdometryType.THREE_WHEEL,

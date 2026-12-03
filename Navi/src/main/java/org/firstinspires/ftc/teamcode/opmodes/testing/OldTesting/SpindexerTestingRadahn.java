@@ -4,18 +4,18 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.mechanisms.RadahnChassis;
+import org.firstinspires.ftc.teamcode.mechanisms.NaviChassis;
 import org.firstinspires.ftc.teamcode.mechanisms.otherMechanisms.RadahnSpindexerSystem.RadahnSpindexerSystem;
 
 @TeleOp
 public class SpindexerTestingRadahn extends LinearOpMode {
-    RadahnChassis chassis;
+    NaviChassis chassis;
     RadahnSpindexerSystem spindexerSystem;
     public ElapsedTime runtime = new ElapsedTime();
     double previousTime = 0;
     @Override
     public void runOpMode() throws InterruptedException {
-        chassis = new RadahnChassis(gamepad1, telemetry, hardwareMap);
+        chassis = new NaviChassis(gamepad1, telemetry, hardwareMap);
         spindexerSystem = new RadahnSpindexerSystem(gamepad1, telemetry, hardwareMap);
 
         while (opModeInInit()){

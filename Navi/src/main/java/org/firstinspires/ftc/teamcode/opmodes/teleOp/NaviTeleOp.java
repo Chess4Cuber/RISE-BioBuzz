@@ -6,18 +6,17 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.baseCode.hardware.claws.SingleServoClaw;
 import org.firstinspires.ftc.teamcode.mechanisms.NaviFlowerSystem.NaviFlowerArmSystem;
 import org.firstinspires.ftc.teamcode.mechanisms.NaviFlowerSystem.NaviFlowerStates;
 import org.firstinspires.ftc.teamcode.mechanisms.NaviGate;
-import org.firstinspires.ftc.teamcode.mechanisms.RadahnChassis;
+import org.firstinspires.ftc.teamcode.mechanisms.NaviChassis;
 import org.firstinspires.ftc.teamcode.mechanisms.motorIntakeSystem.NaviMotorIntakeSystem;
 import org.firstinspires.ftc.teamcode.mechanisms.NaviChooChooSystem.NaviChooChooSystem;
 
 @TeleOp
 public class NaviTeleOp extends LinearOpMode {
 
-    RadahnChassis chassis;
+    NaviChassis chassis;
     NaviMotorIntakeSystem intake;
     NaviChooChooSystem chooChoo;
     NaviFlowerArmSystem flowerArm;
@@ -31,7 +30,7 @@ public class NaviTeleOp extends LinearOpMode {
 
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
-        chassis = new RadahnChassis(gamepad1, telemetry, hardwareMap);
+        chassis = new NaviChassis(gamepad1, telemetry, hardwareMap);
         intake = new NaviMotorIntakeSystem(gamepad1, telemetry, hardwareMap);
         chooChoo = new NaviChooChooSystem(gamepad1, telemetry, hardwareMap);
         flowerArm = new NaviFlowerArmSystem(gamepad1, telemetry, hardwareMap);
