@@ -19,7 +19,7 @@ public class NaviChooChooSystem {
     private static final double ROTATION_DIRECTION = 1.0;
 
     private static final double INITIAL_ANGLE =
-            270.0 * ROTATION_DIRECTION;
+            310.0 * ROTATION_DIRECTION;
 
     private static final double LOOP_ANGLE =
             360.0 * ROTATION_DIRECTION;

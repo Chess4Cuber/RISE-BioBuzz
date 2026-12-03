@@ -30,11 +30,11 @@ public class NaviMotorIntakeSystem {
                 break;
 
             case INTAKING:
-                intake.setPower(1);
+                intake.setPower(.75);
                 break;
 
             case OUTTAKING:
-                intake.setPower(-1);
+                intake.setPower(-.75);
                 break;
         }
     }
