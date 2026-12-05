@@ -11,9 +11,9 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class NaviChassis extends MecanumChassis {
 
     double CPR = 2000;
-    double wheelDia = 1.89;
-    double trackwidth = 9.5;
-    double forwardOffset = 5.25;
+    double wheelDia = 1.26;
+    double trackwidth = 12.36;
+    double forwardOffset = 6.5;
 
     public PID_Controller TranslationalPID_X;
     public PID_Controller TranslationalPID_Y;
@@ -22,7 +22,7 @@ public class NaviChassis extends MecanumChassis {
         super(new String[]{"fLeft", "fRight", "bRight", "bLeft"}, gamepad1, telemetry, hardwareMap);
 
         setOdometry(new String[]{"fLeft", "fRight", "bRight"}, OdometryType.THREE_WHEEL,
-                new double[]{CPR, wheelDia, trackwidth, forwardOffset}, hardwareMap, -1, 1, -.95);
+                new double[]{CPR, wheelDia, trackwidth, forwardOffset}, hardwareMap, -1, 1, -1);
 
         TranslationalPID_X = new PID_Controller(0.03);
         TranslationalPID_Y = new PID_Controller(0.03);
