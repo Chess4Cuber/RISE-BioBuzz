@@ -24,10 +24,10 @@ public class Far_Park_Blue extends LinearOpMode {
 
 
     NaviChassis chassis;
-    NaviMotorIntakeSystem intake;
-    RadahnMotorOuttakeSystem simpleOuttake;
+    //NaviMotorIntakeSystem intake;
+    //RadahnMotorOuttakeSystem simpleOuttake;
     //RadahnPusher pusher;
-    RadahnHoodedOuttake hoodedServo;
+    //RadahnHoodedOuttake hoodedServo;
 
     AutoStep parkingStep;
 
@@ -39,23 +39,23 @@ public class Far_Park_Blue extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         chassis = new NaviChassis(gamepad1, telemetry, hardwareMap);
-        intake = new NaviMotorIntakeSystem(gamepad1, telemetry, hardwareMap);
-        simpleOuttake = new RadahnMotorOuttakeSystem(gamepad1, telemetry, hardwareMap);
-        hoodedServo = new RadahnHoodedOuttake(gamepad1, telemetry, hardwareMap);
+//        intake = new NaviMotorIntakeSystem(gamepad1, telemetry, hardwareMap);
+//        simpleOuttake = new RadahnMotorOuttakeSystem(gamepad1, telemetry, hardwareMap);
+//        hoodedServo = new RadahnHoodedOuttake(gamepad1, telemetry, hardwareMap);
 
         parkingStep = AutoStep.PARK;
 
         while (opModeInInit()){
-            intake.setMotorIntakeState(MotorIntakeStates.RESTING);
-            simpleOuttake.setMotorOuttakeState(MotorOuttakeStates.RESTING);
-            hoodedServo.setHoodPosition(-.016);
+//            intake.setMotorIntakeState(MotorIntakeStates.RESTING);
+//            simpleOuttake.setMotorOuttakeState(MotorOuttakeStates.RESTING);
+//            hoodedServo.setHoodPosition(-.016);
 
             telemetry.update();
         }
 
         while (opModeIsActive()){
             chassis.updatePose();
-            intake.setPositions();
+            //intake.setPositions();
 
 
             autonRed();
@@ -81,7 +81,7 @@ public class Far_Park_Blue extends LinearOpMode {
     public void Telemetry(){
         telemetry.addData("Auton State", parkingStep);
 
-        telemetry.addData("Motor RPM:", simpleOuttake.getRPM());
+        //telemetry.addData("Motor RPM:", simpleOuttake.getRPM());
 
         telemetry.addData("Pose Estimate X:", chassis.getPose()[0]);
         telemetry.addData("Pose Estimate Y:", chassis.getPose()[1]);

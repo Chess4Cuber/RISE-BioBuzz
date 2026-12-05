@@ -15,6 +15,9 @@ public class Odometry {
     double y_offset = 0;
     double head_offset = 0;
 
+    public double leftSign = 1;
+    public double rightSign = -1;
+    public double middleSign = 1;
 
 
     double[] previousEncoderPos = {0,0,0};
@@ -53,9 +56,9 @@ public class Odometry {
         switch (odoType) {
             case THREE_WHEEL:
                 // Calculate encoder deltas in inches
-                double deltaLeftEncoderPos = leftEncoder.getCurrPosInches() - previousEncoderPos[0];
-                double deltaRightEncoderPos = rightEncoder.getCurrPosInches() - previousEncoderPos[1];
-                double deltaMiddleEncoderPos = middleEncoder.getCurrPosInches() - previousEncoderPos[2];
+                double deltaLeftEncoderPos   = leftSign   * (leftEncoder.getCurrPosInches()   - previousEncoderPos[0]);
+                double deltaRightEncoderPos  = rightSign  * (rightEncoder.getCurrPosInches()  - previousEncoderPos[1]);
+                double deltaMiddleEncoderPos = middleSign * (middleEncoder.getCurrPosInches() - previousEncoderPos[2]);
 
                 // Change in robot orientation (radians)
                 double phi = (deltaRightEncoderPos - deltaLeftEncoderPos) / odoConstants[2];
@@ -129,9 +132,9 @@ public class Odometry {
     }
 
     public void resetEncoderDeltas() {
-        previousEncoderPos[0] = leftEncoder.getCurrPosInches();
-        previousEncoderPos[1] = rightEncoder.getCurrPosInches();
-        previousEncoderPos[2] = middleEncoder.getCurrPosInches();
+        previousEncoderPos[0] = leftSign * leftEncoder.getCurrPosInches();
+        previousEncoderPos[1] = rightSign * rightEncoder.getCurrPosInches();
+        previousEncoderPos[2] = middleSign * middleEncoder.getCurrPosInches();
     }
 
 
