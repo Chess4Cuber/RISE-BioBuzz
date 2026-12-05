@@ -14,7 +14,7 @@ public class NaviChassis extends MecanumChassis {
     double CPR = 2000;
     double wheelDia = 1.26;
     double trackwidth = 12.36;
-    double forwardOffset = 6.5;
+    double forwardOffset = -6.5;
 
     public PID_Controller TranslationalPID_X;
     public PID_Controller TranslationalPID_Y;
