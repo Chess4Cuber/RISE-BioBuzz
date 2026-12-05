@@ -92,25 +92,24 @@ public abstract class MecanumChassis {
         setPower(fLeft, fRight, bRight, bLeft);
     }
 
+    /**
+     * Field-centric drive. Input uses the same "joystick convention" as robotCentric:
+     *   input.A = stick y   (negative = field forward)
+     *   input.B = stick x   (positive = field right)
+     *   input.C = stick rot (positive = clockwise)
+     * Odometry frame: +x forward, +y left, heading CCW-positive (radians).
+     */
     public void setDriveVectorsFieldCentric(Vector3D input){
-        // if not working check directional convention for heading
-        double x_rotated = input.A * Math.cos(odo.getHeading()) + input.B * Math.sin(odo.getHeading());
-        double y_rotated = input.A * Math.sin(odo.getHeading()) - input.B * Math.cos(odo.getHeading());
+        double h = odo.getHeading();
 
-        fLeft = -VX_WEIGHT * x_rotated + VY_WEIGHT * y_rotated + OMEGA_WEIGHT * input.C;
-        fRight = -VX_WEIGHT * x_rotated - VY_WEIGHT * y_rotated - OMEGA_WEIGHT * input.C;
-        bRight = -VX_WEIGHT * x_rotated + VY_WEIGHT * y_rotated - OMEGA_WEIGHT * input.C;
-        bLeft = VX_WEIGHT * x_rotated + VY_WEIGHT * y_rotated - OMEGA_WEIGHT * input.C;
+        double fieldFwd  = -input.A;
+        double fieldLeft = -input.B;
 
-        max = Math.max(Math.max(Math.abs(fLeft), Math.abs(fRight)), Math.max(Math.abs(bLeft), Math.abs(bRight)));
-        if (max > 1.0) {
-            fLeft /= max;
-            fRight /= max;
-            bLeft /= max;
-            bRight /= max;
-        }
+        // rotate field-frame vector into the robot frame
+        double fwd  =  fieldFwd * Math.cos(h) + fieldLeft * Math.sin(h);
+        double left = -fieldFwd * Math.sin(h) + fieldLeft * Math.cos(h);
 
-        setPower(fLeft, fRight, bRight, bLeft);
+        setDriveVectorsRobotCentric(new Vector3D(-fwd, -left, input.C));
     }
 
     public void robotCentricDrive(){
@@ -123,29 +122,24 @@ public abstract class MecanumChassis {
         setDriveVectorsFieldCentric(controllerInput);
     }
 
-    public void goToPosePID(Vector3D input){
-        // Translation PIDs
-        double PID_Drive = TranslationalPID_X.PID_Power(odo.getX(), input.A);
-        double PID_Strafe = TranslationalPID_Y.PID_Power(odo.getY(), input.B);
+    /**
+     * target.A = x (in, forward), target.B = y (in, left), target.C = heading (deg, CCW-positive)
+     */
+    public void goToPosePID(Vector3D target){
+        double fieldX = TranslationalPID_X.PID_Power(odo.getX(), target.A);
+        double fieldY = TranslationalPID_Y.PID_Power(odo.getY(), target.B);
 
-        // Heading PID
-        double currentHeading = getPose()[2];   // in degrees
-        double targetHeading = input.C;         // in degrees
+        double currentHeading = Math.toDegrees(odo.getHeading());
+        double headingError = target.C - currentHeading;
+        while (headingError > 180) headingError -= 360;
+        while (headingError < -180) headingError += 360;
 
-        // Wrap the heading error to [-180, 180] to take shortest rotation path
-        double headingError = targetHeading - currentHeading;
-        if (headingError > 180) headingError -= 360;
-        if (headingError < -180) headingError += 360;
+        // positive = counter-clockwise
+        double turnCCW = HeadingPID.PID_Power(0, headingError);
 
-        // Feed PID: current = 0, target = headingError
-        double PID_Turn = HeadingPID.PID_Power(0, headingError);
-
-        Vector3D PID_Vector = new Vector3D(PID_Drive, PID_Strafe, PID_Turn);
-
-        setDriveVectorsFieldCentric(PID_Vector);
+        // convert to joystick convention: A = -forward, B = -left, C = clockwise = -CCW
+        setDriveVectorsFieldCentric(new Vector3D(-fieldX, -fieldY, -turnCCW));
     }
-
-
 
     public void goToPoseTrapezoidalProfile(Vector3D input){
         double Profile_Drive = TranslationalProfile_X.getPosProfilePower(odo.getX(), input.A);

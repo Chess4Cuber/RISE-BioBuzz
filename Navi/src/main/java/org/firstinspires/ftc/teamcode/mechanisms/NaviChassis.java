@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -22,7 +23,12 @@ public class NaviChassis extends MecanumChassis {
         super(new String[]{"fLeft", "fRight", "bRight", "bLeft"}, gamepad1, telemetry, hardwareMap);
 
         setOdometry(new String[]{"fLeft", "fRight", "bRight"}, OdometryType.THREE_WHEEL,
-                new double[]{CPR, wheelDia, trackwidth, forwardOffset}, hardwareMap, -1, 1, -1);
+                new double[]{CPR, wheelDia, trackwidth, forwardOffset}, hardwareMap, 1, 1, 1);
+
+        odo.leftSign = -1;
+        odo.rightSign = 1;
+        odo.middleSign = -1;
+
 
         TranslationalPID_X = new PID_Controller(0.03);
         TranslationalPID_Y = new PID_Controller(0.03);

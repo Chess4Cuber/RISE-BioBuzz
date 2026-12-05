@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.NaviChassis;
 public class PID_PointFollowerTest extends LinearOpMode {
 
     NaviChassis chassis;
-    Vector3D point = new Vector3D(20, 0, 0);
+    Vector3D point = new Vector3D(0, 0, 40);
 
     @Override
     public void runOpMode() throws InterruptedException {
