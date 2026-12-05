@@ -30,8 +30,8 @@ public class NaviChassis extends MecanumChassis {
         odo.middleSign = -1;
 
 
-        TranslationalPID_X = new PID_Controller(0.03);
-        TranslationalPID_Y = new PID_Controller(0.03);
+        TranslationalPID_X = new PID_Controller(0.038);
+        TranslationalPID_Y = new PID_Controller(0.038);
         HeadingPID = new PID_Controller(0.02);
 
         setPID_Controller(TranslationalPID_X, TranslationalPID_Y, HeadingPID);
