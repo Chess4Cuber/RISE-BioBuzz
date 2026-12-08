@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.mechanisms.NaviFlowerSystem.NaviFlowerStates;
 
 public class NaviChooChooSystem {
 
@@ -104,6 +105,13 @@ public class NaviChooChooSystem {
         }
 
         lastToggleB = gamepad1.b;
+    }
+
+    public void setChooChooState(NaviChooChooStates state){
+        if (state == NaviChooChooStates.ROTATING) {
+            targetAngle += LOOP_ANGLE;
+        }
+        chooChooState = state;
     }
 
 
