@@ -27,7 +27,8 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
         SHOOT_FIRST,
         SIDE_FLOWER_FIRST,
         SIDE_FLOWER_SECOND,
-        BACK_OPP_BASE,
+        BACK_OPP_BASE_FIRST,
+        BACK_OPP_BASE_SECOND,
         SHOOT_SECOND,
         PARK
     }
@@ -103,7 +104,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case OPP_FLOWER_FIRST:
-                targetPose.set(118,0,0);
+                targetPose.set(100,0,0);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.OPP_FLOWER_SECOND;
@@ -116,7 +117,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
             case OPP_FLOWER_SECOND:
                 intake.setMotorIntakeState(MotorIntakeStates.INTAKING);
 
-                targetPose.set(138,10,0);
+                targetPose.set(118,15,0);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.OPP_BASE;
@@ -126,7 +127,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case OPP_BASE:
-                targetPose.set(138,0,180);
+                targetPose.set(125,0,-175);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     intake.setMotorIntakeState(MotorIntakeStates.RESTING);
@@ -139,10 +140,63 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
             case SHOOT_FIRST:
                 if(shootIntakeShoot()){
                     parkingStep = AutoStep.SIDE_FLOWER_FIRST;
+                    flowerArm.setFlowerState(NaviFlowerStates.RETRACTED);
                     runtime.reset();
                 }
                 break;
 
+            case SIDE_FLOWER_FIRST:
+
+                targetPose.set(69, 38, -175);
+
+                if(targetPose.findDistance(poseVector) < tolerance){
+                    parkingStep = AutoStep.SIDE_FLOWER_SECOND;
+                    intake.setMotorIntakeState(MotorIntakeStates.INTAKING);
+
+                    runtime.reset();
+                }
+                break;
+
+            case SIDE_FLOWER_SECOND:
+                targetPose.set(40, 46, 88);
+
+                if(targetPose.findDistance(poseVector) < tolerance){
+                    parkingStep = AutoStep.BACK_OPP_BASE_FIRST;
+
+                    runtime.reset();
+                }
+                break;
+
+            case BACK_OPP_BASE_FIRST:
+                targetPose.set(69, 38, -175);
+
+                if(targetPose.findDistance(poseVector) < tolerance){
+                    parkingStep = AutoStep.BACK_OPP_BASE_SECOND;
+
+                    runtime.reset();
+                }
+                break;
+
+            case BACK_OPP_BASE_SECOND:
+                targetPose.set(125,0,-175);
+
+                if(targetPose.findDistance(poseVector) < tolerance){
+                    parkingStep = AutoStep.SHOOT_SECOND;
+
+                    runtime.reset();
+                }
+                break;
+
+            case SHOOT_SECOND:
+
+                if(shootIntakeShoot()){
+                    parkingStep = AutoStep.PARK;
+                    runtime.reset();
+                }
+                break;
+
+            case PARK:
+                break;
         }
     }
 
