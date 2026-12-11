@@ -23,10 +23,12 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
         SHOOTPRE,
         OPP_FLOWER_FIRST,
         OPP_FLOWER_SECOND,
+        OPP_FLOWER_INTAKE,
         OPP_BASE,
         SHOOT_FIRST,
         SIDE_FLOWER_FIRST,
         SIDE_FLOWER_SECOND,
+        SIDE_FLOWER_INTAKE,
         BACK_OPP_BASE_FIRST,
         BACK_OPP_BASE_SECOND,
         SHOOT_SECOND,
@@ -39,7 +41,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
         SECOND_SET
     }
 
-    double Intake_Seconds = 1;
+    double Intake_Seconds = 2;
     ElapsedTime intakeTimer = new ElapsedTime();
     boolean shotStarted = false;
 
@@ -120,10 +122,18 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 targetPose.set(118,15,0);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
-                    parkingStep = AutoStep.OPP_BASE;
+                    parkingStep = AutoStep.OPP_FLOWER_INTAKE;
 
                     runtime.reset();
                 }
+                break;
+
+            case OPP_FLOWER_INTAKE:
+
+                if(runtime.seconds() > 2.5){
+                    parkingStep = AutoStep.OPP_BASE;
+                }
+
                 break;
 
             case OPP_BASE:
@@ -147,7 +157,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
 
             case SIDE_FLOWER_FIRST:
 
-                targetPose.set(69, 38, -175);
+                targetPose.set(69, 50, -175);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.SIDE_FLOWER_SECOND;
@@ -167,8 +177,15 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 }
                 break;
 
+            case SIDE_FLOWER_INTAKE:
+                if(runtime.seconds() > 2.5){
+                    parkingStep = AutoStep.BACK_OPP_BASE_FIRST;
+                }
+
+                break;
+
             case BACK_OPP_BASE_FIRST:
-                targetPose.set(69, 38, -175);
+                targetPose.set(69, 50, -175);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.BACK_OPP_BASE_SECOND;
