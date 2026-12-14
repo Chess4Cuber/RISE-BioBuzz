@@ -19,7 +19,7 @@ public class NaviChooChoo extends PassiveIntake {
 
     // Mechanism turns per motor output turn. Measured: encoder said 270 deg but the mechanism turned ~360 deg
     // so ~4/3. Fine tune this number: GEAR_RATIO = (real degrees turned) / (degrees telemetry says)
-    public static final double GEAR_RATIO = 1.36;
+    public static final double GEAR_RATIO = 1.4;
 
     // Ticks per revolution of the MECHANISM, so every angle in the code is a real mechanism angle
     public static final double CHOO_CHOO_CPR = MOTOR_CPR / GEAR_RATIO;
