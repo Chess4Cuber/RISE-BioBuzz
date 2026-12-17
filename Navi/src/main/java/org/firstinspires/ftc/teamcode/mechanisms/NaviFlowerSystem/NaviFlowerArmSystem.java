@@ -28,7 +28,7 @@ public class NaviFlowerArmSystem {
                 arm.setPosition(.33, 0);
                 break;
             case EXTENDED:
-                arm.setPosition(-.03, 0);
+                arm.setPosition(.028, 0);
                 break;
         }
     }

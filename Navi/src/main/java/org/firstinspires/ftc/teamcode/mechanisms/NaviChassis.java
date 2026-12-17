@@ -27,7 +27,7 @@ public class NaviChassis extends MecanumChassis {
 
         odo.leftSign = -1;
         odo.rightSign = 1;
-        odo.middleSign = -1;
+        odo.middleSign = 1;
 
 
         TranslationalPID_X = new PID_Controller(0.038);
