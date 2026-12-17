@@ -22,13 +22,13 @@ public class NaviFlowerArmSystem {
     public void setPositions(){
         switch (flowerState) {
             case INITIALIZED:
-                arm.setPosition(.5, 0);
+                arm.setPosition(.33, 0);
                 break;
             case RETRACTED:
-                arm.setPosition(.25, 0);
+                arm.setPosition(.33, 0);
                 break;
             case EXTENDED:
-                arm.setPosition(0, 0);
+                arm.setPosition(-.03, 0);
                 break;
         }
     }

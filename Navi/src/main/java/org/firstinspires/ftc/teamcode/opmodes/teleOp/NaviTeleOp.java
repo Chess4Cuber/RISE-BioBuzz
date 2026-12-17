@@ -37,11 +37,10 @@ public class NaviTeleOp extends LinearOpMode {
         gate = new NaviGate(gamepad1, hardwareMap);
 
         while (opModeInInit()) {
-            //gate.openClaw();
             chooChoo.initializePosition();
 
 
-            flowerArm.setFlowerState(NaviFlowerStates.INITIALIZED);
+            flowerArm.setPositions();
 
             telemetry.addLine("Waiting For Start");
             telemetry.update();
