@@ -17,7 +17,7 @@ public class Odometry {
 
     public double leftSign = 1;
     public double rightSign = -1;
-    public double middleSign = -1;
+    public double middleSign = 1;
 
 
     double[] previousEncoderPos = {0,0,0};
