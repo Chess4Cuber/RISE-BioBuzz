@@ -23,6 +23,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
         SHOOTPRE,
         OPP_FLOWER_FIRST,
         OPP_FLOWER_SECOND,
+        OPP_FLOWER_THIRD,
         OPP_FLOWER_INTAKE,
         OPP_BASE,
         SHOOT_FIRST,
@@ -55,7 +56,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
     ShootCycle cycleStep;
     Vector3D poseVector = new Vector3D(0,0,0);
     Vector3D targetPose = new Vector3D(0, 0, 0);
-    double tolerance = 3;
+    double tolerance = 4;
 
 
     @Override
@@ -73,7 +74,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
         while (opModeInInit()){
             intake.setMotorIntakeState(MotorIntakeStates.RESTING);
             chooChoo.initializePosition();
-            flowerArm.setFlowerState(NaviFlowerStates.INITIALIZED);
+            flowerArm.setPositions();
 
             telemetry.update();
         }
@@ -106,20 +107,33 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case OPP_FLOWER_FIRST:
-                targetPose.set(100,0,0);
+                    targetPose.set(90,0,0);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.OPP_FLOWER_SECOND;
                     flowerArm.setFlowerState(NaviFlowerStates.EXTENDED);
+                    flowerArm.setPositions();
 
                     runtime.reset();
                 }
                 break;
 
             case OPP_FLOWER_SECOND:
+
                 intake.setMotorIntakeState(MotorIntakeStates.INTAKING);
 
-                targetPose.set(115,12,0);
+
+                targetPose.set(100,11,0);
+
+                if(targetPose.findDistance(poseVector) < tolerance){
+                    parkingStep = AutoStep.OPP_FLOWER_THIRD;
+
+                    runtime.reset();
+                }
+                break;
+
+            case OPP_FLOWER_THIRD:
+                targetPose.set(120,11,5);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.OPP_FLOWER_INTAKE;
@@ -132,12 +146,13 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
 
                 if(runtime.seconds() > 2.5){
                     parkingStep = AutoStep.OPP_BASE;
+                    runtime.reset();
                 }
 
                 break;
 
             case OPP_BASE:
-                targetPose.set(125,0,-180);
+                targetPose.set(115,0,-180);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     intake.setMotorIntakeState(MotorIntakeStates.RESTING);
@@ -157,7 +172,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
 
             case SIDE_FLOWER_FIRST:
 
-                targetPose.set(100, 26.6, -180);
+                targetPose.set(100, 29.6, -180);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.SIDE_FLOWER_SECOND;
@@ -168,7 +183,9 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case SIDE_FLOWER_SECOND:
-                targetPose.set(40, 28, 91);
+                targetPose.set(34, 28, 91);
+                flowerArm.setFlowerState(NaviFlowerStates.EXTENDED);
+                flowerArm.setPositions();
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.SIDE_FLOWER_INTAKE;
@@ -178,7 +195,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case SIDE_FLOWER_INTAKE:
-                targetPose.set(40, 38, 91);
+                targetPose.set(34, 44, 91);
 
                 if(targetPose.findDistance(poseVector) < tolerance) {
 
@@ -200,7 +217,7 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case BACK_OPP_BASE_SECOND:
-                targetPose.set(125,0,-180);
+                targetPose.set(115,0,-180);
 
                 if(targetPose.findDistance(poseVector) < tolerance){
                     parkingStep = AutoStep.SHOOT_SECOND;
@@ -218,6 +235,8 @@ public class Two_Tip_Solo_Blue extends LinearOpMode {
                 break;
 
             case PARK:
+                targetPose.set(125,43,-180);
+
                 break;
         }
     }
